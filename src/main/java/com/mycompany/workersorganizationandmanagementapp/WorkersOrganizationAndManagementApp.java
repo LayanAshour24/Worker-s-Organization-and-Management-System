@@ -57,11 +57,59 @@ public class WorkersOrganizationAndManagementApp {
         return result;
     
     }
+    public String receiveOrder(int orderID)
+        throws FileNotFoundException {
+
+    Scanner input = new Scanner(new File("orders.txt"));
+
+    while (input.hasNextLine()) {
+
+        String[] data = input.nextLine().split(",");
+
+        if (Integer.parseInt(data[0].trim()) == orderID) {
+
+            input.close();
+
+            String status = data[4].trim();
+
+            if (status.equalsIgnoreCase("Pending")) {
+                return "Request is not confirmed";
+            }
+
+            if (status.equalsIgnoreCase("Cancelled")) {
+                return "Order is cancelled";
+            }
+
+            if (status.equalsIgnoreCase("Completed")) {
+                return "Order closed. Customer can rate the worker";
+            }
+
+            if (status.equalsIgnoreCase("Confirmed")
+                    || status.equalsIgnoreCase("In Progress")) {
+
+                return "Order received successfully"
+                    + "\nOrder ID: " + data[0]
+                    + "\nWorker: " + data[1]
+                    + "\nService: " + data[2]
+                    + "\nAppointment: " + data[3]
+                    + "\nStatus: " + status;
+            }
+
+            return "Invalid order status";
+        }
+    }
+
+    input.close();
+    return "Order not found";
+    }
     public static void main(String[] args) throws FileNotFoundException, IOException{
         Scanner scanner = new Scanner(System.in);
         WorkersOrganizationAndManagementApp system = new WorkersOrganizationAndManagementApp();
         System.out.print("Enter service: ");
         String service = scanner.nextLine();
         System.out.println(system.viewRankedAvailableWorkers(service));
+        System.out.print("Enter Order ID: ");
+        int orderID = scanner.nextInt();
+        System.out.println(system.receiveOrder(orderID));
     }
 }
