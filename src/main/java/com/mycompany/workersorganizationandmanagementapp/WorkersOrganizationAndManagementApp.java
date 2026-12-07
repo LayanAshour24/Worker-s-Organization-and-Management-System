@@ -103,6 +103,42 @@ public class WorkersOrganizationAndManagementApp {
     input.close();
     return "Order not found";
     }
+    
+    public String rateWorkerPerformance(int orderID,double rating, String feedback) throws IOException {
+
+    if (rating < 1 || rating > 5 || Double.isNaN(rating)) {
+        return "Invalid rating";
+    }
+
+    Scanner input = new Scanner(new File("orders.txt"));
+
+    while (input.hasNextLine()) {
+
+        String[] data = input.nextLine().split(",");
+
+        if (Integer.parseInt(data[0].trim()) == orderID) {
+
+            input.close();
+
+            if (!data[4].trim().equalsIgnoreCase("Completed")) {
+                return "Order is not completed";
+            }
+
+            FileWriter writer = new FileWriter("ratings.txt", true);
+
+            writer.write("\n"+orderID + "," + data[1] + ","
+                    + rating + "," + feedback);
+
+            writer.close();
+
+            return "Rating submitted successfully";
+        }
+    }
+
+    input.close();
+
+    return "Order not found";
+    }
     public static void main(String[] args) throws FileNotFoundException, IOException{
         Scanner scanner = new Scanner(System.in);
         WorkersOrganizationAndManagementApp system = new WorkersOrganizationAndManagementApp();
@@ -112,5 +148,11 @@ public class WorkersOrganizationAndManagementApp {
         System.out.print("Enter Order ID: ");
         int orderID = scanner.nextInt();
         System.out.println(system.receiveOrder(orderID));
+        System.out.print("Enter rating (1-5): ");
+        double rating = scanner.nextDouble();
+        scanner.nextLine();
+        System.out.print("Enter feedback: ");
+        String feedback = scanner.nextLine();
+        System.out.println(system.rateWorkerPerformance(orderID, rating, feedback));
     }
 }
