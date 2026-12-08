@@ -1,0 +1,49 @@
+Workers Performance Report
+============================
+Worker: Ahmed
+Service: Cleaning
+Completed Orders: 0
+Number of Ratings: 1
+Average Rating: 4.0
+Customer Feedback:
+Good service
+----------------------------
+Worker: Ali
+Service: Cleaning
+Completed Orders: 0
+Number of Ratings: 1
+Average Rating: 5.0
+Customer Feedback:
+Excellent service
+----------------------------
+Worker: Omar
+Service: Cleaning
+Completed Orders: 1
+Number of Ratings: 10
+Average Rating: 4.05
+Customer Feedback:
+Average service
+nice
+nice
+nice
+nice
+Good
+Good
+Good
+good
+yrey
+----------------------------
+Worker: Khalid
+Service: Plumbing
+Completed Orders: 0
+Number of Ratings: 0
+Average Rating: No ratings yet
+Customer Feedback: No feedback yet
+----------------------------
+Worker: Sara
+Service: Cleaning
+Completed Orders: 0
+Number of Ratings: 0
+Average Rating: No ratings yet
+Customer Feedback: No feedback yet
+----------------------------
