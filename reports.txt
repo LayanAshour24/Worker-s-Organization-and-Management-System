@@ -19,8 +19,8 @@ Excellent service
 Worker: Omar
 Service: Cleaning
 Completed Orders: 1
-Number of Ratings: 12
-Average Rating: 4.125
+Number of Ratings: 13
+Average Rating: 4.1923076923076925
 Customer Feedback:
 Average service
 nice
@@ -34,6 +34,7 @@ good
 yrey
 nothing
 Good
+nice
 ----------------------------
 Worker: Khalid
 Service: Plumbing
