@@ -138,6 +138,95 @@ public class WorkersOrganizationAndManagementApp {
     input.close();
 
     return "Order not found";
+    
+    }
+    public String viewReport() throws IOException {
+
+    Scanner workers = new Scanner(new File("workers.txt"));
+
+    String report = "Workers Performance Report\n";
+    report += "============================\n";
+
+    while (workers.hasNextLine()) {
+
+        String[] worker = workers.nextLine().split(",");
+
+        String workerName = worker[0].trim();
+        String service = worker[1].trim();
+
+        int completedOrders = 0;
+        int ratingCount = 0;
+        double totalRating = 0;
+        String feedback = "";
+
+        // Read orders file
+        Scanner orders = new Scanner(new File("orders.txt"));
+
+        while (orders.hasNextLine()) {
+
+            String[] order = orders.nextLine().split(",");
+
+            if (order[1].trim().equalsIgnoreCase(workerName)
+                    && order[4].trim().equalsIgnoreCase("Completed")) {
+
+                completedOrders++;
+            }
+        }
+
+        orders.close();
+
+        // Read ratings file
+        Scanner ratings = new Scanner(new File("ratings.txt"));
+
+        while (ratings.hasNextLine()) {
+
+            String[] rate = ratings.nextLine().split(",", 4);
+
+            if (rate[1].trim().equalsIgnoreCase(workerName)) {
+
+                totalRating += Double.parseDouble(rate[2]);
+                ratingCount++;
+
+                feedback += rate[3] + "\n";
+            }
+        }
+
+        ratings.close();
+
+        // Calculate average rating
+        double average = 0;
+
+        if (ratingCount > 0) {
+            average = totalRating / ratingCount;
+        }
+
+        // Generate worker report
+        report += "Worker: " + workerName + "\n";
+        report += "Service: " + service + "\n";
+        report += "Completed Orders: " + completedOrders + "\n";
+        report += "Number of Ratings: " + ratingCount + "\n";
+
+        if (ratingCount > 0) {
+            report += "Average Rating: " + average + "\n";
+            report += "Customer Feedback:\n" + feedback;
+        } else {
+            report += "Average Rating: No ratings yet\n";
+            report += "Customer Feedback: No feedback yet\n";
+        }
+
+        report += "----------------------------\n";
+    }
+
+    workers.close();
+
+    // Save report to file
+    FileWriter writer = new FileWriter("reports.txt");
+
+    writer.write(report);
+
+    writer.close();
+
+    return report;
     }
     public static void main(String[] args) throws FileNotFoundException, IOException{
         Scanner scanner = new Scanner(System.in);
@@ -154,5 +243,6 @@ public class WorkersOrganizationAndManagementApp {
         System.out.print("Enter feedback: ");
         String feedback = scanner.nextLine();
         System.out.println(system.rateWorkerPerformance(orderID, rating, feedback));
+        System.out.println(system.viewReport());
     }
 }
