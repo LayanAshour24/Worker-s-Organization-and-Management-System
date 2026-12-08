@@ -116,4 +116,73 @@ public class WorkersOrganizationAndManagementAppTest {
         // TODO review the generated test code and remove the default call to fail.
         //fail("The test case is a prototype.");
     }
+    /**
+     * Test of rateWorkerPerformance method, of class WorkersOrganizationAndManagementApp.
+     */
+    @org.junit.jupiter.api.Test
+    public void testValidRateWorkerPerformance() throws Exception {
+        System.out.println("validRateWorkerPerformance");
+        String result = instance.rateWorkerPerformance(103, 5, "Good");
+        assertEquals("Rating submitted successfully", result);
+        System.out.println("Test passed");
+        // TODO review the generated test code and remove the default call to fail.
+        //fail("The test case is a prototype.");
+    }
+    @org.junit.jupiter.api.Test
+    public void testInvalidRateWorkerPerformance() throws Exception {
+        System.out.println("invalidRateWorkerPerformance");
+        String result = instance.rateWorkerPerformance(103, 7, "Good");
+        assertEquals("Invalid rating", result);
+        System.out.println("Test passed");
+        // TODO review the generated test code and remove the default call to fail.
+        //fail("The test case is a prototype.");
+    }
+    @org.junit.jupiter.api.Test
+    public void testIncompleteRateWorkerPerformance() throws Exception {
+        System.out.println("incompleteRateWorkerPerformance");
+        String result = instance.rateWorkerPerformance(101, 4, "Good");
+        assertEquals("Order is not completed", result);
+        System.out.println("Test passed");
+        // TODO review the generated test code and remove the default call to fail.
+        //fail("The test case is a prototype.");
+    }
+    @org.junit.jupiter.api.Test
+    public void testNotFounfRateWorkerPerformance() throws Exception {
+        System.out.println("notFoundRateWorkerPerformance");
+        String result = instance.rateWorkerPerformance(999, 4, "Good");
+        assertEquals("Order not found", result);
+        System.out.println("Test passed");
+        // TODO review the generated test code and remove the default call to fail.
+        //fail("The test case is a prototype.");
+    }
+    /**
+     * Test of viewReport method, of class WorkersOrganizationAndManagementApp.
+     */
+    @org.junit.jupiter.api.Test
+    public void testViewReportWorker() throws Exception {
+        System.out.println("viewReport");
+        String result = instance.viewReport();
+        assertTrue(result.contains("Ahmed"));
+        System.out.println("Test passed");
+        // TODO review the generated test code and remove the default call to fail.
+        //fail("The test case is a prototype.");
+    }
+    @org.junit.jupiter.api.Test
+    public void testViewReportRating() throws Exception {
+        System.out.println("viewReport");
+        String result = instance.viewReport();
+        assertTrue(result.contains("Average Rating"));
+        System.out.println("Test passed");
+        // TODO review the generated test code and remove the default call to fail.
+        //fail("The test case is a prototype.");
+    }
+    @org.junit.jupiter.api.Test
+    public void testViewReportOrders() throws Exception {
+        System.out.println("viewReport");
+        String result = instance.viewReport();
+        assertTrue(result.contains("Completed Orders"));
+        System.out.println("Test passed");
+        // TODO review the generated test code and remove the default call to fail.
+        //fail("The test case is a prototype.");
+    }
 }
